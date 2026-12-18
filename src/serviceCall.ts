@@ -209,6 +209,8 @@ export class ServiceCall<T> implements IServiceCall<T> {
 					return value.toString()
 				else if (value instanceof Number)
 					return value.valueOf()
+				else if (!encodeObject && (Array.isArray(value) || value instanceof Array)) // Let the fallback handle JSON.stringify
+					return "[" + value.join(",") + "]"
 				else if (encodeObject && !(value instanceof Blob)) // Don't encode Blobs (including Files)
 					return JSON.stringify(value)
 				return value
